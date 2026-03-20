@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Основная модель проекта (связь с Bitrix сделками)
+model Project {
+  id           Int        @id @default(autoincrement())
+  name         String
+  bitrixDealId Int?       @unique // Уникальный ID сделки из Bitrix
+  address      String?
+  status       String     @default("planned") // planned, in_progress, completed
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  
+  // Связи 1:N
+  stages       Stage[]
+  purchases    Purchase[]
+}
+
+// Этапы проекта
+model Stage {
+  id         Int      @id @default(autoincrement())
+  projectId  Int
+  name       String   // "Проектирование", "Монтаж", "Пусконаладка"
+  status     String   @default("not_started") // not_started, in_progress, completed
+  plannedEnd DateTime?
+  actualEnd  DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  
+  // Связь с проектом
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// Поставщики
+model Vendor {
+  id        Int        @id @default(autoincrement())
+  name      String     // "ООО ВентПром", "ИП Иванов"
+  contact   String?    // телефон, email
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  
+  // Связь 1:N с закупками
+  purchases Purchase[]
+}
+
+// Закупки/материалы
+model Purchase {
+  id        Int      @id @default(autoincrement())
+  projectId Int      // Привязка к проекту
+  vendorId  Int?     // Привязка к поставщику (опционально)
+  itemName  String   // "Вентилятор ВР-280", "Воздуховод Д-200"
+  amount    Float    // Сумма закупки
+  status    String   @default("planned") // planned, ordered, delivered, paid
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  // Связи
+  project   Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  vendor    Vendor?   @relation(fields: [vendorId], references: [id])
+}
+
+// Логи синхронизации с Bitrix
+model BitrixSyncLog {
+  id         Int      @id @default(autoincrement())
+  entityType String   // "deal", "contact", "company"
+  entityId   Int      // ID сущности из Bitrix
+  direction  String   // "pull" (из Bitrix в нашу БД) или "push"
+  status     String   // "success", "error", "pending"
+  message    String?  // Детали ошибки или инфы
+  createdAt  DateTime @default(now())
+}

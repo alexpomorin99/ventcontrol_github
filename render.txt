@@ -1,0 +1,31 @@
+https://dashboard.render.com/d/dpg-d6ua4oh4tr6s73c1cujg-a
+
+
+Hostname
+dpg-d6ua4oh4tr6s73c1cujg-a
+
+Port
+5432
+
+Database
+ventcontrol_db
+
+Username
+ventcontrol_db_user
+
+
+Password
+m7yxweGVaBGh6HYdT6qbYYot0d35269w
+
+
+
+Internal Database URL
+postgresql://ventcontrol_db_user:m7yxweGVaBGh6HYdT6qbYYot0d35269w@dpg-d6ua4oh4tr6s73c1cujg-a/ventcontrol_db
+
+
+External Database URL
+postgresql://ventcontrol_db_user:m7yxweGVaBGh6HYdT6qbYYot0d35269w@dpg-d6ua4oh4tr6s73c1cujg-a.oregon-postgres.render.com/ventcontrol_db
+
+PSQL Command
+
+PGPASSWORD=m7yxweGVaBGh6HYdT6qbYYot0d35269w psql -h dpg-d6ua4oh4tr6s73c1cujg-a.oregon-postgres.render.com -U ventcontrol_db_user ventcontrol_db

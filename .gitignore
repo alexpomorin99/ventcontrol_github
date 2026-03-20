@@ -1,0 +1,16 @@
+# React
+node_modules/
+build/
+.env.local
+.env.prod
+.env.development.local
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/.env
+backend/prisma/migrations/
+
+# IDE
+.vscode/
+.idea/
